@@ -7,7 +7,6 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Environment
 import android.os.StatFs
-import android.webkit.WebStorage
 import androidx.compose.runtime.Immutable
 import java.io.File
 import java.util.Locale
@@ -120,16 +119,13 @@ object MemoryMonitor {
 
     /**
      * Deletes temporary files inside this app's cacheDir and codeCacheDir.
-     * Also clears WebView storage safely. Returns exact freed bytes.
+     * Leaves WebView cookies and localStorage intact so site sign-ins are not wiped.
      */
     fun clearAppCache(context: Context): Long {
         val appContext = context.applicationContext
         val before = calculateDirSize(appContext.cacheDir) + calculateDirSize(appContext.codeCacheDir)
         deleteChildren(appContext.cacheDir)
         deleteChildren(appContext.codeCacheDir)
-        runCatching {
-            WebStorage.getInstance().deleteAllData()
-        }
         val after = calculateDirSize(appContext.cacheDir) + calculateDirSize(appContext.codeCacheDir)
         return (before - after).coerceAtLeast(0L)
     }
