@@ -14,12 +14,13 @@ data class CloudPortal(
     val url: String,
     val description: String,
     val isFreeFireCloud: Boolean = false,
+    val isGoogleDirect: Boolean = false,
     val isCustom: Boolean = false,
 )
 
 @Immutable
 data class AppPreferences(
-    val language: AppLanguage = AppLanguage.URDU,
+    val language: AppLanguage = AppLanguage.ENGLISH,
     val cacheCapMb: Int = 32,
     val autoClearOnExit: Boolean = true,
     val desktopModeDefault: Boolean = false,
@@ -31,16 +32,12 @@ class PreferencesRepository(context: Context) {
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     fun loadPreferences(): AppPreferences = AppPreferences(
-        language = AppLanguage.fromCode(prefs.getString(KEY_LANGUAGE, AppLanguage.URDU.code)),
+        language = AppLanguage.ENGLISH,
         cacheCapMb = prefs.getInt(KEY_CACHE_CAP_MB, 32).coerceIn(16, 128),
         autoClearOnExit = prefs.getBoolean(KEY_AUTO_CLEAR_EXIT, true),
         desktopModeDefault = prefs.getBoolean(KEY_DESKTOP_DEFAULT, false),
         landscapeDefault = prefs.getBoolean(KEY_LANDSCAPE_DEFAULT, true),
     )
-
-    fun saveLanguage(language: AppLanguage) {
-        prefs.edit().putString(KEY_LANGUAGE, language.code).apply()
-    }
 
     fun saveCacheCapMb(capMb: Int) {
         prefs.edit().putInt(KEY_CACHE_CAP_MB, capMb).apply()
@@ -122,13 +119,14 @@ class PreferencesRepository(context: Context) {
     }
 
     companion object {
+        const val GOOGLE_HOME_URL = "https://www.google.com"
+        const val GOOGLE_FF_CLOUD_SEARCH_URL = "https://www.google.com/search?q=play+free+fire+cloud+gaming"
         const val OFFICIAL_FF_PACKAGE = "com.dts.freefireth"
         const val OFFICIAL_FF_MAX_PACKAGE = "com.dts.freefiremax"
         const val PLAY_STORE_FF_URL = "https://play.google.com/store/apps/details?id=com.dts.freefireth"
         const val PLAY_STORE_FF_MAX_URL = "https://play.google.com/store/apps/details?id=com.dts.freefiremax"
 
         private const val PREFS_NAME = "cloudfire_prefs"
-        private const val KEY_LANGUAGE = "language"
         private const val KEY_CACHE_CAP_MB = "cache_cap_mb"
         private const val KEY_AUTO_CLEAR_EXIT = "auto_clear_exit"
         private const val KEY_DESKTOP_DEFAULT = "desktop_default"
@@ -141,6 +139,23 @@ class PreferencesRepository(context: Context) {
             val afterScheme = trimmed.substringAfter("://")
             return afterScheme.isNotBlank() && afterScheme.contains(".") && !afterScheme.contains(" ")
         }
+
+        fun googleDirectPortals(strings: AppStrings): List<CloudPortal> = listOf(
+            CloudPortal(
+                id = "google_home",
+                name = "Google Search",
+                url = GOOGLE_HOME_URL,
+                description = strings.portalDescGoogle,
+                isGoogleDirect = true,
+            ),
+            CloudPortal(
+                id = "google_ff_search",
+                name = "Free Fire Cloud Search",
+                url = GOOGLE_FF_CLOUD_SEARCH_URL,
+                description = strings.portalDescGoogleFfSearch,
+                isGoogleDirect = true,
+            ),
+        )
 
         fun freeFireCloudPortals(strings: AppStrings): List<CloudPortal> = listOf(
             CloudPortal(

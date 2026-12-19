@@ -14,4 +14,5 @@
     <string name="desc_add_bookmark">Add cloud gaming link</string>
     <string name="desc_delete_bookmark">Delete bookmark</string>
     <string name="desc_refresh_memory">Refresh memory stats</string>
+    <string name="desc_open_google">Open Google directly</string>
 </resources>

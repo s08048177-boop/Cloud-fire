@@ -7,6 +7,7 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.net.Uri
+import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.DesktopWindows
 import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.WifiOff
@@ -165,6 +167,16 @@ fun CloudBrowserScreen(
                     )
                 }
                 IconButton(
+                    onClick = { webViewRef?.loadUrl(PreferencesRepository.GOOGLE_HOME_URL) },
+                    modifier = Modifier.testTag("browser_google_button"),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Public,
+                        contentDescription = stringResource(R.string.desc_open_google),
+                        tint = MaterialTheme.colorScheme.tertiary,
+                    )
+                }
+                IconButton(
                     onClick = { isLandscape = !isLandscape },
                     modifier = Modifier.testTag("browser_rotate_button"),
                 ) {
@@ -281,6 +293,8 @@ fun CloudBrowserScreen(
                     WebView(ctx).apply {
                         webViewRef = this
                         defaultUa = settings.userAgentString
+                        CookieManager.getInstance().setAcceptCookie(true)
+                        CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                         settings.javaScriptEnabled = true
                         settings.domStorageEnabled = true
                         settings.cacheMode = WebSettings.LOAD_DEFAULT

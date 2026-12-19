@@ -89,6 +89,7 @@ fun CloudHubScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val googlePortals = remember(strings.isUrdu) { PreferencesRepository.googleDirectPortals(strings) }
     val ffPortals = remember(strings.isUrdu) { PreferencesRepository.freeFireCloudPortals(strings) }
     val otherPortals = remember(strings.isUrdu) { PreferencesRepository.otherCloudPortals(strings) }
     var showAddDialog by remember { mutableStateOf(false) }
@@ -219,6 +220,23 @@ fun CloudHubScreen(
 
             item {
                 SectionHeader(
+                    title = strings.googleSectionTitle,
+                    accentColor = ShieldEmerald,
+                )
+            }
+
+            items(googlePortals, key = { it.id }) { portal ->
+                CloudPortalCard(
+                    portal = portal,
+                    strings = strings,
+                    onOpenInApp = { onOpenInApp(portal) },
+                    onOpenExternal = { openHttpsExternally(context, portal.url) },
+                    onDelete = null,
+                )
+            }
+
+            item {
+                SectionHeader(
                     title = strings.freeFirePortalsSection,
                     accentColor = MaterialTheme.colorScheme.primary,
                 )
@@ -333,13 +351,14 @@ fun CloudPortalCard(
     modifier: Modifier = Modifier,
 ) {
     val accent = when {
+        portal.isGoogleDirect -> ShieldEmerald
         portal.isFreeFireCloud -> MaterialTheme.colorScheme.primary
         portal.isCustom -> ShieldEmerald
         else -> TacticalCyan
     }
     TacticalCard(
         modifier = modifier,
-        borderColor = if (portal.isFreeFireCloud) accent.copy(alpha = 0.45f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.65f),
+        borderColor = if (portal.isFreeFireCloud || portal.isGoogleDirect) accent.copy(alpha = 0.45f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.65f),
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -359,6 +378,7 @@ fun CloudPortalCard(
                 ) {
                     Icon(
                         imageVector = when {
+                            portal.isGoogleDirect -> Icons.Rounded.Public
                             portal.isFreeFireCloud -> Icons.Rounded.LocalFireDepartment
                             portal.isCustom -> Icons.Rounded.Language
                             else -> Icons.Rounded.SportsEsports
@@ -381,7 +401,9 @@ fun CloudPortalCard(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        if (portal.isFreeFireCloud) {
+                        if (portal.isGoogleDirect) {
+                            BadgePill(text = strings.googleTag, color = accent)
+                        } else if (portal.isFreeFireCloud) {
                             BadgePill(text = strings.cloudFreeFireTag, color = accent)
                         }
                     }

@@ -1,6 +1,6 @@
 {
   "name": "CloudFire",
-  "description": "Free Fire cloud gaming launcher with lightweight HTTPS browser, landscape fullscreen, and real-time phone and app memory vault.",
+  "description": "English Free Fire cloud gaming launcher with direct Google access (no sign-in), landscape HTTPS browser, and real-time phone and app memory vault.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

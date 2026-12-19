@@ -4,7 +4,6 @@ import android.app.Application
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.data.AppLanguage
 import com.example.data.AppPreferences
 import com.example.data.CloudPortal
 import com.example.data.MemoryMonitor
@@ -91,11 +90,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             refreshTelemetry()
         }
-    }
-
-    fun setLanguage(language: AppLanguage) {
-        repository.saveLanguage(language)
-        _uiState.update { it.copy(preferences = it.preferences.copy(language = language)) }
     }
 
     fun setCacheCapMb(capMb: Int) {

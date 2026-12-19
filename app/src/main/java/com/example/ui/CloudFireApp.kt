@@ -225,7 +225,6 @@ fun CloudFireApp(
                                     onRefresh = { viewModel.refreshTelemetry() },
                                     onClearCache = { viewModel.clearCacheNow() },
                                     onCacheCapChange = { viewModel.setCacheCapMb(it) },
-                                    onLanguageChange = { viewModel.setLanguage(it) },
                                     onAutoClearChange = { viewModel.setAutoClearOnExit(it) },
                                     onDesktopDefaultChange = { viewModel.setDesktopModeDefault(it) },
                                     onLandscapeDefaultChange = { viewModel.setLandscapeDefault(it) },

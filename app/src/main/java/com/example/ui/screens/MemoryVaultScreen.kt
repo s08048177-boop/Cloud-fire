@@ -22,7 +22,6 @@ import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -43,7 +42,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
-import com.example.data.AppLanguage
 import com.example.data.AppPreferences
 import com.example.data.AppStrings
 import com.example.data.MemoryMonitor
@@ -64,7 +62,6 @@ fun MemoryVaultScreen(
     onRefresh: () -> Unit,
     onClearCache: () -> Unit,
     onCacheCapChange: (Int) -> Unit,
-    onLanguageChange: (AppLanguage) -> Unit,
     onAutoClearChange: (Boolean) -> Unit,
     onDesktopDefaultChange: (Boolean) -> Unit,
     onLandscapeDefaultChange: (Boolean) -> Unit,
@@ -342,44 +339,6 @@ fun MemoryVaultScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Settings,
-                                    contentDescription = null,
-                                    tint = TacticalCyan,
-                                    modifier = Modifier.size(18.dp),
-                                )
-                                Text(
-                                    text = strings.languageLabel,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                            }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                AppLanguage.entries.forEach { lang ->
-                                    val selected = preferences.language == lang
-                                    FilterChip(
-                                        selected = selected,
-                                        onClick = { onLanguageChange(lang) },
-                                        label = { Text(lang.displayName) },
-                                        modifier = Modifier.testTag("lang_${lang.code}_chip"),
-                                        colors = FilterChipDefaults.filterChipColors(
-                                            selectedContainerColor = TacticalCyan.copy(alpha = 0.2f),
-                                            selectedLabelColor = TacticalCyan,
-                                        ),
-                                    )
-                                }
-                            }
-                        }
-
                         SettingSwitchRow(
                             title = strings.autoClearExitLabel,
                             subtitle = strings.autoClearExitDesc,

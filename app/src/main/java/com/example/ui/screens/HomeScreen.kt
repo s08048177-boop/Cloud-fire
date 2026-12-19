@@ -30,6 +30,8 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Shop
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material3.Button
@@ -84,6 +86,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val googlePortals = remember(strings.isUrdu) { PreferencesRepository.googleDirectPortals(strings) }
     val ffPortals = remember(strings.isUrdu) { PreferencesRepository.freeFireCloudPortals(strings) }
     val primaryPortal = ffPortals.first()
 
@@ -245,6 +248,100 @@ fun HomeScreen(
                                         style = MaterialTheme.typography.labelLarge,
                                     )
                                 }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Direct Google Connection (No Sign-In)
+            item {
+                TacticalCard(borderColor = ShieldEmerald.copy(alpha = 0.45f)) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Public,
+                                    contentDescription = null,
+                                    tint = ShieldEmerald,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                                Text(
+                                    text = strings.googleDirectTitle,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                            BadgePill(
+                                text = strings.googleDirectBadge,
+                                color = ShieldEmerald,
+                            )
+                        }
+                        Text(
+                            text = strings.googleDirectSubtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Button(
+                                onClick = { onOpenPortal(googlePortals[0]) },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("home_open_google_button"),
+                                shape = RoundedCornerShape(12.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = ShieldEmerald,
+                                    contentColor = Color(0xFF002112),
+                                ),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Public,
+                                    contentDescription = stringResource(R.string.desc_open_google),
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = strings.openGoogleBtn,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                            OutlinedButton(
+                                onClick = { onOpenPortal(googlePortals[1]) },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("home_search_ff_google_button"),
+                                shape = RoundedCornerShape(12.dp),
+                                border = BorderStroke(1.dp, TacticalCyan.copy(alpha = 0.7f)),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    contentColor = TacticalCyan,
+                                ),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Search,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = strings.searchFfCloudBtn,
+                                    style = MaterialTheme.typography.labelLarge,
+                                )
                             }
                         }
                     }
