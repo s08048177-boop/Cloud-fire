@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">CloudFire</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_cloud">Cloud</string>
+    <string name="nav_memory">Memory</string>
+    <string name="desc_hero_banner">CloudFire gaming hub banner</string>
+    <string name="desc_cloud_banner">Cloud gaming servers banner</string>
+    <string name="desc_back">Navigate back</string>
+    <string name="desc_reload">Reload page</string>
+    <string name="desc_clear_cache">Clear app cache</string>
+    <string name="desc_open_external">Open in external browser</string>
+    <string name="desc_rotate_screen">Toggle landscape rotation</string>
+    <string name="desc_desktop_mode">Toggle desktop mode</string>
+    <string name="desc_add_bookmark">Add cloud gaming link</string>
+    <string name="desc_delete_bookmark">Delete bookmark</string>
+    <string name="desc_refresh_memory">Refresh memory stats</string>
+</resources>
